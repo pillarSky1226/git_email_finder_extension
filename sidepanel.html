@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>GitHub Contact Finder</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <h1>GitHub Contact Finder</h1>
+
+  <section>
+    <div id="current" class="label">Open GitHub profile pages…</div>
+    <div id="api" class="muted"></div>
+    <label class="check"><input type="checkbox" id="all"> Scan all repositories (slower)</label>
+    <div class="row"><button id="start" disabled>Start</button><button id="clearResults" class="secondary">Clear results</button></div>
+    <div id="status" class="muted"></div>
+  </section>
+
+  <section id="selectBar" hidden>
+    <label class="check"><input type="checkbox" id="selAll"> Select all found emails</label>
+    <button id="addSel" disabled>Add selected (0)</button>
+  </section>
+
+  <div id="profiles"></div>
+
+  <section>
+    <div class="label">Saved (<span id="count">0</span>)</div>
+    <label class="check"><input type="checkbox" id="savedAll"> Select all saved</label>
+    <div id="saved"></div>
+    <div class="row">
+      <button id="download">Download .xls</button>
+      <button id="clear" class="secondary">Clear saved</button>
+    </div>
+  </section>
+
+  <details id="settings">
+    <summary>GitHub token</summary>
+    <div id="tokenInfo" class="muted"></div>
+    <label>New token
+      <input id="token" type="password" autocomplete="off" placeholder="ghp_… or github_pat_…">
+    </label>
+    <div class="row">
+      <button id="saveToken">Save token</button>
+      <button id="removeToken" class="secondary">Remove</button>
+    </div>
+    <div id="tokenMsg" class="muted"></div>
+    <div class="muted">Create one at github.com/settings/tokens – no scopes needed. It is stored only in this browser and raises the limit from 60 to 5000 requests/hour.</div>
+  </details>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
